@@ -1,0 +1,41 @@
+:root{--bg:#0b1020;--panel:#141a33;--card:#1b2242;--accent:#7cc7ff;--text:#e7ecff;--muted:#a9b0d9;--honey:#f5b301;--focus:#71f7d8;--laser:#9ad1ff}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(1200px 700px at 70% 20%,#15204a 0%,var(--bg) 60%);color:var(--text);font-family:ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,"Helvetica Neue",Arial;min-height:100dvh;display:grid;place-items:center}
+.game{width:min(100%,960px);padding:20px;display:grid;gap:16px}
+.hud{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:12px}
+.lives{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.life{width:18px;height:18px;border-radius:50%;background:var(--honey);box-shadow:0 0 12px rgba(245,179,1,.4)}
+.shield{width:18px;height:18px;border-radius:4px;border:2px solid var(--accent);position:relative}
+.shield:after{content:"";position:absolute;inset:2px;border-radius:2px;background:linear-gradient(180deg,rgba(124,199,255,.25),rgba(124,199,255,.05))}
+.stats{justify-self:center;display:flex;gap:14px;color:var(--muted);font-size:14px}.streak{color:var(--focus)}.right{justify-self:end;color:var(--muted);font-size:14px}
+.btn{appearance:none;border:none;padding:10px 14px;border-radius:10px;color:#0b1020;font-weight:700;cursor:pointer;background:linear-gradient(180deg,#9ad1ff,#6fb7ff);box-shadow:0 6px 16px rgba(110,180,255,.45)}
+.btn.small{padding:6px 10px}
+.panel{background:linear-gradient(180deg,rgba(255,255,255,.03),rgba(0,0,0,.15));border:1px solid rgba(255,255,255,.06);border-radius:16px;padding:16px;box-shadow:0 10px 30px rgba(0,0,0,.25)}
+.mission{display:grid;gap:10px}
+.mission h1{margin:0;font-size:20px;color:var(--muted);font-weight:600}
+.mission input{width:100%;padding:14px 16px;border-radius:12px;border:1px solid rgba(255,255,255,.1);background:var(--card);color:var(--text);outline:none;font-size:16px;box-shadow:inset 0 0 0 1px rgba(0,0,0,.2)}
+.caption{color:var(--muted);font-size:14px}
+.row{display:flex;gap:12px;align-items:center}
+.arena{position:relative;height:380px;display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:center}
+.card{background:var(--card);border-radius:16px;border:1px solid rgba(255,255,255,.08);padding:16px;min-height:140px;display:grid;gap:10px;cursor:pointer;position:relative;isolation:isolate;box-shadow:0 10px 24px rgba(0,0,0,.25);transform:translateZ(0);transition:transform .08s ease,box-shadow .2s ease,border-color .2s ease}
+.card:hover{transform:translateY(-2px);box-shadow:0 14px 28px rgba(0,0,0,.3)}
+.card.disabled{pointer-events:none;opacity:.6}
+.card h3{margin:0;font-size:18px}
+.meta{display:flex;gap:8px;color:var(--muted);font-size:13px}
+.pill{padding:4px 8px;border-radius:999px;border:1px solid rgba(255,255,255,.1);background:rgba(255,255,255,.04)}
+.bear{position:absolute;left:50%;translate:-50% 0;bottom:10px;font-size:40px;filter:drop-shadow(0 6px 10px rgba(0,0,0,.35))}
+.laser{position:absolute;height:3px;background:linear-gradient(90deg,transparent,var(--laser),transparent);box-shadow:0 0 10px var(--laser);transform-origin:left center;opacity:0}
+.explode:after{content:"";position:absolute;inset:-6px;border-radius:18px;background:radial-gradient(circle at center,rgba(124,255,178,.6),rgba(124,255,178,0) 60%);animation:boom .4s ease-out forwards;z-index:-1}
+@keyframes boom{from{opacity:1;transform:scale(.9)}to{opacity:0;transform:scale(1.5)}}
+.bounce{animation:bounce .35s ease-in-out}
+@keyframes bounce{0%{transform:translateY(0)}40%{transform:translateY(-10px)}100%{transform:translateY(0)}}
+.shake{animation:shake .35s ease-in-out}
+@keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.meter{height:10px;background:rgba(255,255,255,.08);border-radius:999px;overflow:hidden}
+.meter>div{height:100%;width:0;background:linear-gradient(90deg,var(--focus),#52d3ff);transition:width .4s ease}
+.end{display:grid;gap:12px;text-align:center}
+.kpi{display:flex;gap:16px;justify-content:center;color:var(--muted)}
+.toast{position:absolute;left:50%;top:12px;transform:translateX(-50%);background:rgba(0,0,0,.4);padding:6px 10px;border-radius:8px;color:var(--text);font-size:12px;opacity:0;transition:opacity .2s ease}
+.shield {
+  display: none;
+}
