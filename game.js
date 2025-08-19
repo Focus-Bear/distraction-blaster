@@ -51,7 +51,7 @@ const state = {
   distractions: [],
   topPick: null,
   shotStart: 0,
-  muted: false,
+  muted: true,
 };
 
 // ====== Utils ======
